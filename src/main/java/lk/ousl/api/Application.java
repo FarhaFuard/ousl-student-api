@@ -1,3 +1,4 @@
+
 package lk.ousl.api;
 
 import jakarta.persistence.*;
@@ -31,7 +32,10 @@ public class Application {
 
     // CREATE
     @PostMapping
-    public Student addStudent(@RequestBody Student student) {
+    public Student addStudent(@RequestBody StudentRequest request) {
+        Student student = new Student();
+        student.setName(request.getName());
+        student.setCourse(request.getCourse());
         return repository.save(student);
     }
 
@@ -47,7 +51,7 @@ public class Application {
     @PutMapping("/{id}")
     public ResponseEntity<Student> updateStudent(
             @PathVariable Long id,
-            @RequestBody Student updatedStudent) {
+            @RequestBody StudentRequest updatedStudent) {
 
         return repository.findById(id).map(student -> {
             student.setName(updatedStudent.getName());
@@ -103,3 +107,4 @@ class Student {
 }
 
 interface StudentRepository extends JpaRepository<Student, Long> {}
+
